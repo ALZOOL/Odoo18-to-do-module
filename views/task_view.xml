@@ -1,0 +1,106 @@
+<odoo>
+    <data>
+        <record model="ir.ui.view" id="todo_task_view_list">
+            <field name="name">todo.task.view.list</field>
+            <field name="model">todo.task</field>
+            <field name="arch" type="xml">
+                <list multi_edit="1">
+                    <field name="name" />
+                    <field name="state" />
+                    <field name="assigned_to" />
+                </list>
+            </field>
+        </record>
+
+        <record model="ir.ui.view" id="todo_task_view_form">
+            <field name="name">todo.task.view.form</field>
+            <field name="model">todo.task</field>
+            <field name="type">form</field>
+            <field name="arch" type="xml">
+                <form>
+                    <header>
+                        <button name="action_new" type="object" string="Set to New"
+                            class="btn-primary"
+                            invisible="state == 'new'" />
+                        <button name="action_in_progress" type="object" string="Set to In Progress"
+                            class="btn-secondary"
+                            invisible="state != 'new'" />
+                        <button name="action_complete" type="object" string="Set to Complete"
+                            class="btn-success"
+                            invisible="state != 'in_progress'" />
+                        <field name="state" widget="statusbar" />
+                    </header>
+                    <sheet>
+                        <div class="oe_title">
+                            <label for="name" />
+                            <h1>
+                                <field name="name" placeholder="Task Name" />
+                            </h1>
+                        </div>
+                        <group>
+                            <field name="assigned_to" />
+                            <field name="due_date" />
+                            <field name="description" placeholder="Description of the task" />
+                        </group>
+                    </sheet>
+                    <chatter />
+                </form>
+
+            </field>
+        </record>
+
+        <record model="ir.ui.view" id="to_do_task_view_search">
+            <field name="name">todo.task.search</field>
+            <field name="model">todo.task</field>
+            <field name="arch" type="xml">
+                <search>
+                    <!-- Search Fields -->
+                    <field name="name" />
+                    <field name="assigned_to" />
+
+
+                    <!-- Filters -->
+                    <filter string="New"
+                        name="filter_new"
+                        domain="[('state','=','new')]" />
+                    <filter string="In Progress"
+                        name="filter_in_progress"
+                        domain="[('state','=','in_progress')]" />
+                    <filter string="Complete"
+                        name="filter_complete"
+                        domain="[('state','=','complete')]" />
+                    <separator />
+                    <!-- Group By -->
+                    <group expand="0" string="Group By">
+                        <filter string="State"
+                            name="group_by_state"
+                            context="{'group_by':'state'}" />
+
+                        <filter string="Assigned To"
+                            name="group_by_user"
+                            context="{'group_by':'assigned_to'}" />
+                        <filter string="Due Date"
+                            name="group_by_due_date"
+                            context="{'group_by':'due_date'}" />
+                    </group>
+                </search>
+
+            </field>
+        </record>
+
+        <record model="ir.actions.act_window" id="to_do_task_action">
+            <field name="name">todo.task.action</field>
+            <field name="res_model">todo.task</field>
+            <field name="view_mode">list,form</field>
+            <field name="search_view_id" ref="to_do_task_view_search" />
+        </record>
+
+        <menuitem
+            id="to_do_task_menu_item"
+            name="Tasks"
+            parent="to_do_task_menu"
+            action="to_do_task_action"
+        />
+
+    </data>
+</odoo>
